@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Posto Gasolina - Login & Cadastro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #00703c 0%, #fcb900 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      color: #0c2d1b;
+    }
+    .container {
+      background: #fff;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 900px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Left side (infos and prices) */
+    .left-panel {
+      background: #00703c;
+      color: #fcb900;
+      flex: 1 1 350px;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top-left-radius: 25px;
+      border-bottom-left-radius: 25px;
+    }
+    .left-panel h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 1.2px;
+    }
+    .left-panel p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      font-weight: 500;
+      max-width: 300px;
+    }
+    .price-table {
+      background: rgba(255 255 255 / 0.15);
+      border-radius: 15px;
+      padding: 20px;
+      font-weight: 600;
+      box-shadow: inset 0 0 8px rgba(255 255 255 / 0.3);
+      user-select: none;
+    }
+    .price-table h2 {
+      margin-bottom: 15px;
+      font-weight: 700;
+      border-bottom: 2px solid #fcb900;
+      padding-bottom: 6px;
+      font-size: 1.5rem;
+    }
+    .price-table table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+    .price-table th, .price-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255 255 255 / 0.3);
+    }
+    .price-table tbody tr:hover {
+      background: rgba(255 255 255 / 0.2);
+      cursor: default;
+    }
+
+    /* Right side (forms) */
+    .right-panel {
+      flex: 1 1 450px;
+      background: #fff;
+      padding: 40px 40px;
+      border-top-right-radius: 25px;
+      border-bottom-right-radius: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #00703c;
+      user-select: none;
+    }
+    .tab {
+      flex: 1;
+      padding: 15px 0;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      color: #00703c;
+      transition: all 0.3s ease;
+    }
+    .tab.active {
+      border-color: #fcb900;
+      color: #fcb900;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #00703c;
+    }
+    input {
+      padding: 12px 15px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline-offset: 2px;
+    }
+    input:focus {
+      border-color: #fcb900;
+      outline: none;
+      box-shadow: 0 0 5px #fcb900aa;
+    }
+    button {
+      background: #00703c;
+      color: #fcb900;
+      font-weight: 700;
+      padding: 14px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px #005224aa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    button:hover {
+      background: #005224;
+      box-shadow: 0 6px 18px #003314cc;
+    }
+
+    /* Simple icon for buttons (lock/user) */
+    svg.icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Error or success messages (optional) */
+    .message {
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: 700;
+      color: #d33;
+      display: none;
+    }
+    .message.success {
+      color: green;
+    }
+
+    /* Hide all forms by default */
+    .form-content {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    .form-content.active {
+      display: block;
+    }
+
+    /* FadeIn animation */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Responsivo */
+    @media (max-width: 850px) {
+      .container {
+        flex-direction: column;
+        border-radius: 20px;
+      }
+      .left-panel, .right-panel {
+        border-radius: 20px;
+        flex: none;
+        width: 100%;
+      }
+      .left-panel {
+        order: 2;
+        padding: 30px 20px;
+        text-align: center;
+      }
+      .price-table {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .right-panel {
+        order: 1;
+        padding: 30px 20px;
+      }
+      .tabs {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" role="main" aria-label="Posto de Gasolina Login e Cadastro">
+
+    <div class="left-panel" aria-label="Informações e tabela de preços">
+      <h1>Posto de Gasolina</h1>
+      <p>Qualidade, confiança e os melhores preços para seu veículo.</p>
+
+      <div class="price-table" aria-live="polite" aria-relevant="all">
+        <h2>Tabela de Preços</h2>
+        <table>
+          <thead>
+            <tr><th>Combustível</th><th>Preço (R$)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gasolina Normal</td><td>5,49</td></tr>
+            <tr><td>Gasolina Aditivada</td><td>5,89</td></tr>
+            <tr><td>Etanol</td><td>4,19</td></tr>
+            <tr><td>Diesel</td><td>4,99</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="right-panel" aria-label="Formulários de Login e Cadastro">
+      <nav class="tabs" role="tablist" aria-label="Alternar entre Login e Cadastro">
+        <button class="tab active" id="tab-login" role="tab" aria-controls="login" aria-selected="true" tabindex="0">Login</button>
+        <button class="tab" id="tab-cadastro" role="tab" aria-controls="cadastro" aria-selected="false" tabindex="-1">Cadastro</button>
+      </nav>
+
+      <!-- Login Form -->
+      <section id="login" class="form-content active" role="tabpanel" aria-labelledby="tab-login" tabindex="0">
+        <form id="form-login" novalidate>
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="login-email" placeholder="seuemail@exemplo.com" required autocomplete="username" aria-required="true" />
+          
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" name="login-senha" placeholder="******" required autocomplete="current-password" aria-required="true" />
+          
+          <button type="submit" aria-label="Entrar no sistema">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M10 17l5-5-5-5v10zM19 3H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/>
+            </svg> Entrar
+          </button>
+        </form>
+      </section>
+
+      <!-- Cadastro Form -->
+      <section id="cadastro" class="form-content" role="tabpanel" aria-labelledby="tab-cadastro" tabindex="0">
+        <form id="form-cadastro" novalidate>
+          <label for="cad-nome">Nome Completo</label>
+          <input type="text" id="cad-nome" name="cad-nome" placeholder="Seu nome" required autocomplete="name" aria-required="true" />
+          
+          <label for="cad-email">Email</label>
+          <input type="email" id="cad-email" name="cad-email" placeholder="seuemail@exemplo.com" required autocomplete="email" aria-required="true" />
+          
+          <label for="cad-senha">Senha</label>
+          <input type="password" id="cad-senha" name="cad-senha" placeholder="******" required aria-required="true" />
+          
+          <button type="submit" aria-label="Cadastrar novo usuário">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg> Cadastrar
+          </button>
+        </form>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    // JS para alternar abas Login / Cadastro
+    const tabs = document.querySelectorAll('.tab');
+    const forms = document.querySelectorAll('.form-content');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        // Remove ativo de tudo
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+        });
+        forms.forEach(f => f.classList.remove('active'));
+
+        // Ativa clicado
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        const id = tab.id.replace('tab-', '');
+        document.getElementById(id).classList.add('active');
+        document.getElementById(id).focus();
+      });
+    });
+
+    // Simples validação front-end com feedback
+    document.getElementById('form-login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = e.target['login-email'].value.trim();
+      const senha = e.target['login-senha'].value.trim();
+
+      if (!email || !senha) {
+        alert('Preencha todos os campos do Login.');
+        return;
+      }
+      alert(`Login realizado com sucesso!\nEmail: ${email}`);
+      e.target.reset();
+    });
+
+    document.getElementById('form-cadastro').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = e.target['cad-nome'].value.trim();
+      const email = e.target['cad-email'].value.trim();
+      const senha = e.target['cad-senha'].value.trim();
+
+      if (!nome || !email || !senha) {
+        alert('Preencha todos os campos do Cadastro.');
+        return;
+      }
+      alert(`Cadastro realizado com sucesso!\nNome: ${nome}\nEmail: ${email}`);
+      e.target.reset();
+      // Opcional: volta para aba login após cadastro
+      document.getElementById('tab-login').click();
+    });
+  </script>
+
+</body>
+</html>

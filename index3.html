@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Petrobras - Posto de Gasolina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset básico */
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #004d1a 0%, #ffcb00 100%);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #00703c;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: default;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid #fcb900;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fcb900;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    nav button:hover,
+    nav button.active {
+      background-color: #fcb900;
+      color: #00703c;
+      box-shadow: 0 4px 12px #fcb900aa;
+      border-color: #fcb900;
+      outline: none;
+    }
+
+    main {
+      flex-grow: 1;
+      background: #ffffffdd;
+      color: #004d1a;
+      padding: 30px 40px;
+      max-width: 900px;
+      margin: 30px auto 50px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      min-height: 400px;
+    }
+
+    /* Conteúdo das abas */
+    section.tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    section.tab-content.active {
+      display: block;
+    }
+
+    /* Tabela de preços */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #00703c;
+      text-align: left;
+    }
+    th {
+      background-color: #fcb900;
+      color: #004d1a;
+      font-weight: 700;
+    }
+    tbody tr:hover {
+      background-color: #ffed8c;
+      cursor: default;
+    }
+
+    /* Serviços list */
+    ul.services-list {
+      list-style-type: disc;
+      margin-left: 20px;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* Formatação de texto */
+    h2 {
+      color: #00703c;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    p {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    /* Animação */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      main {
+        margin: 20px 15px 40px;
+        padding: 25px 20px;
+      }
+      table, th, td {
+        font-size: 1rem;
+      }
+    }
+
+    /* Estilos específicos para o formulário */
+    .form-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .form-section {
+      width: 48%;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .form-section h3 {
+      color: #00703c;
+      margin-bottom: 15px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #00703c;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #004d1a;
+    }
+  </style>
+</head>
+<body>
+
+  <header role="banner">
+    <h1>Petrobras</h1>
+    <nav role="navigation" aria-label="Menu principal">
+      <button class="tab-btn active" data-target="precos" aria-selected="true" role="tab" tabindex="0">Preços</button>
+      <button class="tab-btn" data-target="suporte" aria-selected="false" role="tab" tabindex="-1">Suporte</button>
+      <button class="tab-btn" data-target="servicos" aria-selected="false" role="tab" tabindex="-1">Serviços</button>
+      <button class="tab-btn" data-target="tipos-combustiveis" aria-selected="false" role="tab" tabindex="-1">Tipos de Combustíveis</button>
+      <button class="tab-btn" data-target="login-cadastro" aria-selected="false" role="tab" tabindex="-1">Login/Cadastro</button>
+    </nav>
+  </header>
+
+  <main role="main">
+    <!-- Preços -->
+    <section id="precos" class="tab-content active" role="tabpanel" aria-labelledby="precos-tab" tabindex="0">
+      <h2>Tabela de Preços</h2>
+      <p>Confira os preços atualizados dos nossos combustíveis:</p>
+      <table aria-describedby="tabela-de-precos">
+        <thead>
+          <tr><th>Combustível</th><th>Preço (R$)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gasolina Comum</td><td>5,49</td></tr>
+          <tr><td>Gasolina Aditivada</td><td>5,89</td></tr>
+          <tr><td>Etanol</td><td>4,19</td></tr>
+          <tr><td>Diesel</td><td>4,99</td></tr>
+          <tr><td>GNV</td><td>3,29</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Suporte -->
+    <section id="suporte" class="tab-content" role="tabpanel" aria-labelledby="suporte-tab" tabindex="0">
+      <h2>Suporte ao Cliente</h2>
+      <p>Estamos aqui para ajudar! Entre em contato conosco para tirar dúvidas, enviar sugestões ou solicitar assistência.</p>
+      <ul>
+        <li>Telefone: <a href="tel:+5511999999999" aria-label="Ligar para o suporte">(11) 99999-9999</a></li>
+        <li>Email: <a href="mailto:suporte@petrobras.com.br">suporte@petrobras.com.br</a></li>
+        <li>Chat online: Disponível das 8h às 22h</li>
+      </ul>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="tab-content" role="tabpanel" aria-labelledby="servicos-tab" tabindex="0">
+      <h2>Serviços Oferecidos</h2>
+      <p>Além de combustíveis, oferecemos uma variedade de serviços para o seu conforto e segurança:</
